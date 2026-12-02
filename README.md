@@ -2,8 +2,6 @@
 
 PyTorch implementation for *Decoupling Spatial Memory in Navigation World Models* (AAAI-27). This release covers Habitat data collection, the flow-matching CDiT baseline, adversarial position and scene supervision, and direct and autoregressive visual prediction.
 
-The paper also evaluates DS-NWM-Mem and CEM image-goal navigation. Their implementations, trained weights, and original scene lists are outside this release.
-
 ## Setup
 
 ```bash
