@@ -1,0 +1,53 @@
+run_name: ds_nwm
+
+# Core DS-NWM training setup.
+results_dir: logs
+vae_path: <vae_path>
+train: true
+batch_size: 32
+num_workers: 12
+model: CDiT-B/2
+lr: 8e-5
+
+fm_num_timesteps: 50
+fm_num_inference_steps: 10
+
+normalize: true
+grad_clip_val: 10.0
+context_size: 4
+
+distance:
+  min_dist_cat: -32
+  max_dist_cat: 32
+
+len_traj_pred: 32
+image_size: 224
+max_steps: 400000
+
+# Domain/location adversarial training.
+use_grl: true
+grl_probe_layers:
+  - "blocks.4"
+grl_alpha_schedule: delayed_power
+grl_warmup_ratio: 0.5
+grl_ramp_power: 2.0
+grl_alpha_max: 0.1
+grl_lambda_pos: 0.1
+grl_lambda_env: 0.1
+grl_pos_scale: 1.0
+
+habitat_from_list:
+  train_scenes_file: config/habitat_train_scenes.txt
+  data_root: <habitat_data_root>
+  data_splits_root: data_splits
+  goals_per_obs: 4
+  max_trajectories_per_scene: 0
+  max_samples_per_scene: 0
+
+habitat_eval_from_list:
+  test_scenes_file: config/habitat_test_scenes.txt
+  data_root: <habitat_data_root>
+  data_splits_root: data_splits
+  goals_per_obs: 4
+
+

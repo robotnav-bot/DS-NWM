@@ -1,0 +1,22 @@
+# Shared evaluation defaults used by train.py and isolated_nwm_infer.py.
+trajectory_eval_distance:
+  min_dist_cat: 8
+  max_dist_cat: 8
+trajectory_eval_len_traj_pred: 4
+trajectory_eval_goal_horizon: 4
+trajectory_eval_context_size: 4
+traj_stride: 8
+
+eval_distance:
+  eval_min_dist_cat: -32
+  eval_max_dist_cat: 32
+eval_len_traj_pred: 8
+eval_context_size: 4
+
+habitat_eval_from_list:
+  test_scenes_file: config/habitat_test_scenes.txt
+  data_root: <habitat_data_root>
+  data_splits_root: data_splits
+  goals_per_obs: 4
+
+eval_datasets: {}
