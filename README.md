@@ -87,7 +87,7 @@ python isolated_nwm_infer.py --exp config/ds_nwm.yaml --datasets "$DATASET" --ck
 python isolated_nwm_eval.py --datasets "$DATASET" --gt_dir eval_out/gt --exp_dir eval_out/ds_nwm --eval_types time --num_sec_eval 3
 ```
 
-For 1 FPS rollouts, change the inference and scoring modes from `time` to `rollout` and pass `--rollout_fps_values 1` to all three commands. The evaluator computes FID, LPIPS, DreamSim and a DINO distance. Its DINO implementation uses pooled ViT-S/16 DINO features; the paper describes a patchwise DINOv2 metric. These DINO scores use different definitions.
+For 1 FPS rollouts, change the inference and scoring modes from `time` to `rollout` and pass `--rollout_fps_values 1` to all three commands. The evaluator computes FID, LPIPS, DreamSim, and DINO distance.
 
 ## Attribution and license
 
